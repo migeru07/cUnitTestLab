@@ -23,16 +23,16 @@ jobs:
       with:
         dotnet-version: '10.0.x' 
 
-# Le indicamos a cada comando que trabaje sobre la carpeta DemoApp\MyApp
+    # 🔍 PASO DE DIAGNÓSTICO: Esto nos mostrará en la consola del pipeline cómo se llaman tus carpetas reales
+    - name: Ver estructura de carpetas real
+      run: Get-ChildItem -Recururse -Filter *.csproj | Select-Object FullName
+
+    # Usamos el comodín con barras normales (/) que funciona sí o sí si el archivo existe
     - name: Restaurar Dependencias
-      run: dotnet restore DemoApp\MyApp
+      run: dotnet restore **/FormatoCorrecto O **/*.csproj
 
     - name: Compilar Proyecto
-      run: dotnet build DemoApp/MyApp --no-restore 
+      run: dotnet build **/*.csproj --no-restore 
 
     - name: Ejecutar Pruebas
-      run: dotnet test DemoApp/MyApp --no-build
-
-
-
-
+      run: dotnet test **/*.csproj --no-build
