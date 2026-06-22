@@ -1,4 +1,4 @@
-name: .NET 10 Tests CI
+name: .NET 10 Windows Service CI
 
 on:
   push:
@@ -11,7 +11,7 @@ env:
   NODE_NO_WARNINGS: 1
 
 jobs:
-  run-tests:
+  build-and-publish:
     runs-on: windows-latest
 
     steps:
@@ -23,7 +23,16 @@ jobs:
       with:
         dotnet-version: '10.0.x' 
 
-    # Este comando busca y ejecuta todas las pruebas dentro de DemoApp\MyApp
-    - name: Ejecutar Pruebas Unitarias
-      working-directory: DemoApp\MyApp
-      run: dotnet test -c Release --verbosity normal
+    - name: Restaurar Dependencias
+      run: dotnet restore
+
+    - name: Compilar Proyecto
+      run: dotnet build --no-restore 
+
+    - name: Ejecutar Pruebas
+      run: dotnet test --no-build 
+
+
+
+
+
