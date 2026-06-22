@@ -23,17 +23,15 @@ jobs:
       with:
         dotnet-version: '10.0.x' 
 
-    # 🔍 DIAGNÓSTICO CORREGIDO: Ahora sí listará los .csproj sin fallar por tipografía
-    - name: Ver estructura de carpetas real
-      run: Get-ChildItem -Recurse -Filter *.csproj | Select-Object FullName
-
-    # Usamos la ruta exacta relativa desde la raíz del repositorio
+# 1. Restauramos ambos proyectos (la API y los Tests)
+    # Al apuntar a la carpeta contenedora 'MyApp', .NET buscará todo lo que esté adentro
     - name: Restaurar Dependencias
-      run: dotnet restore MyApp/MyApp.Api/MyApp.Api.csproj
+      run: dotnet restore MyApp/
 
+    # 2. Compilamos toda la solución/proyectos dentro de MyApp
     - name: Compilar Proyecto
-      run: dotnet build MyApp/MyApp.Api/MyApp.Api.csproj --no-restore 
+      run: dotnet build MyApp/ --no-restore 
 
+    # 3. EJECUTAMOS LAS PRUEBAS apuntando al proyecto de tests real
     - name: Ejecutar Pruebas
-      # Cambia 'MyApp.Tests' por el nombre real de tu carpeta y proyecto de pruebas
       run: dotnet test MyApp/MyApp.Api.Tests/MyApp.Api.Tests.csproj --no-build
