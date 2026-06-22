@@ -36,4 +36,4 @@ jobs:
 
     - name: Ejecutar Pruebas
       # Cambia 'MyApp.Tests' por el nombre real de tu carpeta y proyecto de pruebas
-      run: dotnet test MyApp/MyApp.Tests/MyApp.Tests.csproj --no-build
+      run: dotnet test MyApp/MyApp.Api.Tests/MyApp.Api.Tests.csproj --no-build
