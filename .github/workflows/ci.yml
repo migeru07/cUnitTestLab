@@ -2,7 +2,7 @@ name: .NET 10 Windows Service CI
 
 on:
   push:
-    branches: [ "main", "master" ]
+    # branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
 
