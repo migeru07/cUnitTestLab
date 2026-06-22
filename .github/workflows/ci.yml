@@ -28,10 +28,10 @@ jobs:
       run: dotnet restore DemoApp\MyApp
 
     - name: Compilar Proyecto
-      run: dotnet build DemoApp\MyApp --no-restore 
+      run: dotnet build DemoApp/MyApp --no-restore 
 
     - name: Ejecutar Pruebas
-      run: dotnet test DemoApp\MyApp --no-build
+      run: dotnet test DemoApp/MyApp --no-build
 
 
 
