@@ -1,32 +1,44 @@
-name: CI
+name: .NET Core Windows Service CI
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [ "main", "master" ] # Se ejecuta al subir cambios a estas ramas
   pull_request:
-    branches:
-      - main
+    branches: [ "main", "master" ]
+
+# Variables de entorno globales para silenciar advertencias de Node
+env:
+  ACTIONS_NODE_JS_FORCED_VERSION: 'node24'
+  NODE_NO_WARNINGS: 1
 
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
+  build-and-publish:
+    runs-on: windows-latest # Usamos Windows ya que compilamos un ejecutable de Windows
 
     steps:
+    # 1. Descargar el código del repositorio
+    - name: Checkout de código
+      uses: actions/checkout@v4
 
-    - uses: actions/checkout@v4
-
-    - uses: actions/setup-dotnet@v4
+    # 2. Configurar el entorno de .NET SDK
+    - name: Configurar .NET SDK
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: '10.0.x' # Cambia a '6.0.x' o '7.0.x' si usas otra versión
 
-    - name: Restore
+    # 3. Restaurar paquetes NuGet
+    - name: Restaurar Dependencias
+      working-directory: ./DemoApp/MyApp
       run: dotnet restore
 
-    - name: Build
-      run: dotnet build --no-restore
+    # 4. Compilar el proyecto
+    - name: Compilar Proyecto
+      working-directory: ./DemoApp/MyApp
+      run: dotnet build --no-restore -c Release
 
-    - name: Run Tests
-      run: dotnet test --no-build
+    # 5. Ejecutar Pruebas Unitarias (Si existen en tu solución)
+    # Nota: Si tus tests están en otra carpeta fuera de MyApp, ajusta la ruta o comenta este paso.
+    - name: Ejecutar Pruebas
+      working-directory: ./DemoApp/MyApp
+      run: dotnet test --no-build 
+
