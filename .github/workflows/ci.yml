@@ -32,7 +32,7 @@ jobs:
       run: dotnet restore MyApp/MyApp.Api/MyApp.Api.csproj
 
     - name: Compilar Proyecto
-      run: dotnet build MyApp/MyApp.Api/MyApp.Api.Tests.csproj --no-restore 
+      run: dotnet build MyApp/MyApp.Api/MyApp.Api.csproj --no-restore 
 
     - name: Ejecutar Pruebas
-      run: dotnet test MyApp/MyApp.Api/MyApp.Api.Tests/MyApp.Api.csproj --no-build
+      run: dotnet test MyApp/MyApp.Api.Tests/MyApp.Api.Tests.csproj --no-build
