@@ -2,7 +2,7 @@ name: .NET 10 Windows Service CI
 
 on:
   push:
-    # branches: [ "main", "master" ]
+    branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
 
@@ -23,13 +23,12 @@ jobs:
       with:
         dotnet-version: '10.0.x' 
 
-    # 🔍 PASO DE DIAGNÓSTICO: Esto nos mostrará en la consola del pipeline cómo se llaman tus carpetas reales
+    # 🔍 DIAGNÓSTICO CORREGIDO: Ahora sí listará los .csproj sin fallar por tipografía
     - name: Ver estructura de carpetas real
-      run: Get-ChildItem -Recururse -Filter *.csproj | Select-Object FullName
+      run: Get-ChildItem -Recurse -Filter *.csproj | Select-Object FullName
 
-    # Usamos el comodín con barras normales (/) que funciona sí o sí si el archivo existe
     - name: Restaurar Dependencias
-      run: dotnet restore **/FormatoCorrecto O **/*.csproj
+      run: dotnet restore **/*.csproj
 
     - name: Compilar Proyecto
       run: dotnet build **/*.csproj --no-restore 
