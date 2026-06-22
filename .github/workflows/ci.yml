@@ -27,11 +27,12 @@ jobs:
     - name: Ver estructura de carpetas real
       run: Get-ChildItem -Recurse -Filter *.csproj | Select-Object FullName
 
+    # Usamos la ruta exacta relativa desde la raíz del repositorio
     - name: Restaurar Dependencias
-      run: dotnet restore **/*.csproj
+      run: dotnet restore MyApp/MyApp.Api/MyApp.Api.csproj
 
     - name: Compilar Proyecto
-      run: dotnet build **/*.csproj --no-restore 
+      run: dotnet build MyApp/MyApp.Api/MyApp.Api.csproj --no-restore 
 
     - name: Ejecutar Pruebas
-      run: dotnet test **/*.csproj --no-build
+      run: dotnet test MyApp/MyApp.Api/MyApp.Api.csproj --no-build
