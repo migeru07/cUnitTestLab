@@ -35,4 +35,4 @@ jobs:
       run: dotnet build MyApp/MyApp.Api/MyApp.Api.csproj --no-restore 
 
     - name: Ejecutar Pruebas
-      run: dotnet test --no-build
+      run: dotnet test MyApp/MyApp.Api.Tests --no-build
