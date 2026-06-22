@@ -1,44 +1,29 @@
-name: .NET Core Windows Service CI
+name: .NET 10 Tests CI
 
 on:
   push:
-    branches: [ "main", "master" ] # Se ejecuta al subir cambios a estas ramas
+    branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
 
-# Variables de entorno globales para silenciar advertencias de Node
 env:
   ACTIONS_NODE_JS_FORCED_VERSION: 'node24'
   NODE_NO_WARNINGS: 1
 
 jobs:
-  build-and-publish:
-    runs-on: windows-latest # Usamos Windows ya que compilamos un ejecutable de Windows
+  run-tests:
+    runs-on: windows-latest
 
     steps:
-    # 1. Descargar el código del repositorio
     - name: Checkout de código
       uses: actions/checkout@v4
 
-    # 2. Configurar el entorno de .NET SDK
-    - name: Configurar .NET SDK
+    - name: Configurar .NET 10 SDK
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0.x' # Cambia a '6.0.x' o '7.0.x' si usas otra versión
+        dotnet-version: '10.0.x' 
 
-    # 3. Restaurar paquetes NuGet
-    - name: Restaurar Dependencias
-      working-directory: ./DemoApp/MyApp
-      run: dotnet restore
-
-    # 4. Compilar el proyecto
-    - name: Compilar Proyecto
-      working-directory: ./DemoApp/MyApp
-      run: dotnet build --no-restore -c Release
-
-    # 5. Ejecutar Pruebas Unitarias (Si existen en tu solución)
-    # Nota: Si tus tests están en otra carpeta fuera de MyApp, ajusta la ruta o comenta este paso.
-    - name: Ejecutar Pruebas
-      working-directory: ./DemoApp/MyApp
-      run: dotnet test --no-build 
-
+    # Este comando busca y ejecuta todas las pruebas dentro de DemoApp\MyApp
+    - name: Ejecutar Pruebas Unitarias
+      working-directory: DemoApp\MyApp
+      run: dotnet test -c Release --verbosity normal
