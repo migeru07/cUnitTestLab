@@ -11,7 +11,7 @@ public class CalculatorTests
         var calculator = new Calculator();
         
         // Act
-        var result = calculator.Sum(1, 3);
+        var result = calculator.Sum(4, 3);
 
         // Assert
         Assert.Equal(expected, result);
