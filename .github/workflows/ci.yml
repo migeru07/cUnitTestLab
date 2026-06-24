@@ -13,6 +13,9 @@ env:
 jobs:
   build-and-publish:
     runs-on: windows-latest
+    strategy:
+      matrix:
+        dotnet-version: ['8.0.x', '9.0.x', '10.0.x']
 
     steps:
     - name: Checkout de código
@@ -21,7 +24,8 @@ jobs:
     - name: Configurar .NET 10 SDK
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0.x' 
+        dotnet-version: ${{ matrix.dotnet-version }}
+        # dotnet-version: '10.0.x' 
 
 # 1. Restauramos ambos proyectos (la API y los Tests)
     # Al apuntar a la carpeta contenedora 'MyApp', .NET buscará todo lo que esté adentro
