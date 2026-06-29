@@ -1,4 +1,4 @@
-﻿namespace MyApp.Api.Tests;
+namespace MyApp.Api.Tests;
 
 public class CalculatorTests
 {
@@ -11,7 +11,7 @@ public class CalculatorTests
         var calculator = new Calculator();
         
         // Act
-        var result = calculator.Sum(5, 3);
+        var result = calculator.Sum(2, 3);
 
         // Assert
         Assert.Equal(expected, result);
