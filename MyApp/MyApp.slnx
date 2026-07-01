@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="MyApp.Api.Tests/MyApp.Api.Tests.csproj" />
   <Project Path="MyApp.Api/MyApp.Api.csproj" />
+  <Project Path="CalculadoraApp/CalculadoraApp.csproj" />
+  <Project Path="CalculadoraApp.Tests/CalculadoraApp.Tests.csproj" />
 </Solution>
